@@ -3,6 +3,7 @@
 Er zijn verschillende RDW datasets beschikbaar over het parkeren. Dit zijn:
 * Open Data Parkeren: GEBIED REGELING 
 * Open Data Parkeren: TIJDVAK 
+* Open Data Parkeren: PARKEERGEBIED
 
 ## Lezen van datums
 De datums worden als een serie cijfers genoteerd:
