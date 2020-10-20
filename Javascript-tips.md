@@ -28,6 +28,7 @@ let newArray = myArray.splice(0, 2, 'ene', 'twee');
 // newArray equals = ['HIER', 1]
 ```
 
+### Array's kopiëren
 Met es6 ... kun je een array makkelijk kopiëren. 
 ```javascript
 anArray = [1, 3, 5, 7, 8]
