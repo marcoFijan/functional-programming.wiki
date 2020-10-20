@@ -1,6 +1,7 @@
 ## General
 * [Home](https://github.com/marcoFijan/functional-programming/wiki)
 * [Cheatssheet](https://github.com/marcoFijan/functional-programming/wiki/CheatsSheet-(Git,-npm,-D3))
+* [Javascript tips](https://github.com/marcoFijan/functional-programming/wiki/Javascript-tips)
 
 ## Oriënteren en onderzoek
 * [De opdracht en opdrachtgever](https://github.com/marcoFijan/functional-programming/wiki/De-Opdrachtgever:-De-Volkskrant)
