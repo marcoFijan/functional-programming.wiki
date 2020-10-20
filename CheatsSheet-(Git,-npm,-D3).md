@@ -1,4 +1,4 @@
-# Git Cheatsheet
+# Git & Terminal General Cheatsheet
 Hier vindt u alle Git commands die ik tegen ben gekomen tijdens mijn onderzoek
 
 ## NAVIGATION & CREATING
