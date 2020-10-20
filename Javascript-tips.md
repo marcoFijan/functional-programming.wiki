@@ -35,3 +35,53 @@ anArray = [1, 3, 5, 7, 8]
 newArray = [...anArray]
 // anArray blijft onaangetast en newArray heeft dezelfde waarde
 ```
+
+## Objecten
+Om te controleren of er iets in een object zit, kun je het volgende gebruiken:
+```javascript 
+users.hasOwnProperty('Alan');
+'Alan' in users;
+```
+Dit geeft een boolean terug met de waarde of 'Alan' in het object users zit.
+
+Je kunt ook makkelijk door een object heen spitsen om data op te halen en het eventueel in een array te stoppen. Dit doe je ook met de keyword _in_
+```javascript
+for (let user in users) {
+  console.log(user);
+}
+
+// logs:
+Alan
+Jeff
+Sarah
+Ryan
+```
+
+Je kunt de waarden van een object ophalen door Object.keys() te gebruiken waarbij je in de parameter het daadwerkelijke object meegeeft. Deze waarden kun je dan bijvoorbeeld opslaan in een array.
+```javascript
+let users = {
+  Alan: {
+    age: 27,
+    online: false
+  },
+  Jeff: {
+    age: 32,
+    online: true
+  },
+  Sarah: {
+    age: 48,
+    online: false
+  },
+  Ryan: {
+    age: 19,
+    online: true
+  }
+};
+
+function getArrayOfUsers(obj) {
+  let arrayOfUsers = Object.keys(obj);
+  return arrayOfUsers;
+}
+
+console.log(getArrayOfUsers(users));
+```
