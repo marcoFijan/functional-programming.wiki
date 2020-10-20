@@ -1,4 +1,4 @@
-# Javascript tips
+# Javascript refresh & tips
 Hier vind u mijn javascript methods, functions of andere nifty dingetjes die ik vaak vergeet, handig zijn of die ik simpelweg niet wist. 
 
 ## Array's
