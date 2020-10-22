@@ -18,7 +18,7 @@ Wat neerkomt op:
 
 ***
 
-## Open Data Parkeren: GEBIED REGELING 
+## Open Data Parkeren: [GEBIED REGELING](https://opendata.rdw.nl/Parkeren/Open-Data-Parkeren-GEBIED-REGELING/qtex-qwd8/data)
 Hier kunnen over verschillende areaManagerId's en areaId's tijden gevonden wanneer wanneer er een regeling ingaat. 
 De volgende kolommen zijn beschikbaar:
 | Kolom | Beschikbare data |
@@ -31,7 +31,7 @@ De volgende kolommen zijn beschikbaar:
 
 ***
 
-## Open Data Parkeren: TIJDVAK
+## Open Data Parkeren: [TIJDVAK](https://opendata.rdw.nl/Parkeren/Open-Data-Parkeren-TIJDVAK/ixf8-gtwq/data)
 Hier staat bijna dezelfde informatie als in de vorige dataset. Hier is de focus op welke regelementen gelden op welke tijden en in welke locaties. Op elk tijdstip is er dus een regelement te vinden. Hier staat vermeld hoe lang iets onder een regelement valt. Zoals bij een overlap van regelementen. Ook wordt hier specifiek benoemd welke dag deze regelementen van toepassing zijn (Zaterdag, Maandag, Dinsdag etc).
 
 De volgende kolommen zijn beschikbaar:
@@ -49,7 +49,7 @@ De volgende kolommen zijn beschikbaar:
 |EndDateTimeFrame|Eindtijd waar de specifieke tijdvak geldig is|
 |MinParkingInterruption|Minimale tijd in minuten tussen 2 rechten in hetzelfde gebied voor hetzelfde voertuig die geldt in dit tijdframe|
 
-## Open Data Parkeren: GPS-COÖRDINATEN PARKEERLOCATIE
+## Open Data Parkeren: [GPS-COÖRDINATEN PARKEERLOCATIE](https://opendata.rdw.nl/Parkeren/Open-Data-Parkeren-GPS-CO-RDINATEN-PARKEERLOCATIE/k3dr-ge3w/data)
 Geeft locaties aan van parkeergarages en verkooppunten
 
 De volgende kolommen zijn beschikbaar:
@@ -84,7 +84,7 @@ De volgende kolommen zijn beschikbaar:
 * AreaManagerID en AreaID zijn te linken met andere datasets
 [![image.png](https://i.postimg.cc/XNx52NCc/image.png)](https://postimg.cc/3W4WNT9d)
 
-## Open Data Parkeren: PARKEERADRES
+## Open Data Parkeren: [PARKEERADRES](https://opendata.rdw.nl/Parkeren/Open-Data-Parkeren-PARKEERADRES/ygq4-hh5q/data)
 Parkeerplekken per locatie die in tekst zijn genoteerd met onder andere: postcode, straatnaam en huisnummer
 
 | Kolom | Beschikbare data |
@@ -106,7 +106,7 @@ Parkeerplekken per locatie die in tekst zijn genoteerd met onder andere: postcod
 * Rotterdam heeft meer geregistreerde parkeerplaatsen dan Amsterdam
 [![image.png](https://i.postimg.cc/9F36nVH0/image.png)](https://postimg.cc/Btg7jr6f)
 
-## Open Data Parkeren: GEBRUIKSDOEL
+## Open Data Parkeren: [GEBRUIKSDOEL](https://opendata.rdw.nl/Parkeren/Open-Data-Parkeren-GEBRUIKSDOEL/qidm-7mkf/data)
 Dataset met welk doel de gebruiker de betreffende parkeerplaats gebruikt
 
 | Kolom | Beschikbare data |
@@ -126,7 +126,10 @@ Dataset met welk doel de gebruiker de betreffende parkeerplaats gebruikt
 [![image.png](https://i.postimg.cc/cHFQ8d7m/image.png)](https://postimg.cc/47hKDkS7)
 [![image.png](https://i.postimg.cc/NG70DdZ3/image.png)](https://postimg.cc/23ym87kG)
 
-
+## Overige interessante bevindingen:
+* Open Data Parkeren: [TARIEFBEREKENING](https://opendata.rdw.nl/Parkeren/Open-Data-Parkeren-TARIEFBEREKENING/nfzq-8g7y/data) is met **AreaManagerId** te combineren met andere datasets om de hoogte van parkeertarieven te berekenen
+* Open Data Parkeren: [PARKING TOEGANG](https://opendata.rdw.nl/Parkeren/Open-Data-Parkeren-PARKING-TOEGANG/edv8-qiyg/data) kan met **AreaManagerId en AreaId** gecombineerd worden om de mogelijke parkeertijden te zien per stad en locatie
+* Open Data Parkeren: [GEBIEDSBEHEERDER](https://opendata.rdw.nl/Parkeren/Open-Data-Parkeren-GEBIEDSBEHEERDER/2uc2-nnv3/data) kan met **AreaManagerId** de naam van de gebiedsbeheerder opgezocht worden
 
 
 
