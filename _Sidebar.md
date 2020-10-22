@@ -1,5 +1,7 @@
 ## General
 * [Home](https://github.com/marcoFijan/functional-programming/wiki)
+
+## Kennis terughalen
 * [Cheatssheet Git & NPM](https://github.com/marcoFijan/functional-programming/wiki/CheatsSheet-(Git,-npm,-D3))
 * [Cheatssheet Javascript](https://github.com/marcoFijan/functional-programming/wiki/Javascript-tips)
 
