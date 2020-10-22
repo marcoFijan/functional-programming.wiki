@@ -5,6 +5,5 @@
 
 ## Oriënteren en onderzoek
 * [Briefing](https://github.com/marcoFijan/functional-programming/wiki/Briefing)
-* [Beschikbare data](https://github.com/marcoFijan/functional-programming/wiki/Onderzoek-beschikbare-data-in-datasets)
+* [Onderzoek beschikbare data](https://github.com/marcoFijan/functional-programming/wiki/Onderzoek-beschikbare-data-in-datasets)
 * [Opschonen van data](https://github.com/marcoFijan/functional-programming/wiki/Opschonen-van-Data)
-* [Interessante bevindingen](...)
