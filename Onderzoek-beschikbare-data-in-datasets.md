@@ -1,9 +1,6 @@
 # Beschikbare parkeerdata uit de datasets
 
-Er zijn verschillende RDW datasets beschikbaar over het parkeren. Dit zijn:
-* Open Data Parkeren: GEBIED REGELING 
-* Open Data Parkeren: TIJDVAK 
-* Open Data Parkeren: PARKEERGEBIED
+Er zijn verschillende RDW datasets beschikbaar over het parkeren. Hieronder ga ik er een paar langs die me interessant leken. Vervolgens heb ik genoteerd welke data deze datasets bevatten en of ze te combineren zijn met andere datasets
 
 ## Lezen van datums
 De datums worden als een serie cijfers genoteerd:
