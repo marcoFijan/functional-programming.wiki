@@ -372,7 +372,7 @@ function checkSpelling(input){
     return input
   }
   else{
-    input 
+    return input 
       .replace(/oog/, 'oogKleur')
       .replace(/ogen/, 'oogKleur')
   }
@@ -432,5 +432,5 @@ function grammerFixed(keywordArray, input){
   return (hasKeyword => 1)
 }
 ```
-Wanneer er 1 of meerdere keywoorden gevonden worden (dus het werkt ook bij de input: 'oogeyes'), komt er een getal bij hasKeyword. In return geeft hij dan een boolean of er een keywoord gevonden is. Zo niet, dan komt in de function checkSpelling() false uit en wordt er null gereturnt. De getAnswerOfQuery() function in de eventlistener wordt dan niet uitgevoerd.
+Wanneer er 1 of meerdere keywoorden gevonden worden (dus het werkt ook bij de input: 'oogeyes'), komt er een getal bij hasKeyword. In return geeft hij dan een boolean om aan te geven of er een keywoord gevonden is. Zo niet, dan komt in de function checkSpelling() false uit en wordt er null gereturnt. De getAnswerOfQuery() function in de eventlistener wordt dan niet uitgevoerd.
 
