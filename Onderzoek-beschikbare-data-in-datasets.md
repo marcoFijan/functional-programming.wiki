@@ -49,6 +49,64 @@ De volgende kolommen zijn beschikbaar:
 |EndDateTimeFrame|Eindtijd waar de specifieke tijdvak geldig is|
 |MinParkingInterruption|Minimale tijd in minuten tussen 2 rechten in hetzelfde gebied voor hetzelfde voertuig die geldt in dit tijdframe|
 
+## Open Data Parkeren: GPS-COÖRDINATEN PARKEERLOCATIE
+Geeft locaties aan van parkeergarages en verkooppunten
+
+De volgende kolommen zijn beschikbaar:
+| Kolom | Beschikbare data |
+|----|-------|
+|LocationReferenceType|Aanduiding of het een in/uitgang is van parkeerplaats (I-O) of een verkooppunt (VKP)|
+|LocationReference|Verwijzing naar de daadwerkelijke in/uitgang en verkooppunt|
+|StartDateLocation|Start datum wanneer deze parkeerplaats beschikbaar kwam|
+|EndDateLocation|Einddatum wanneer deze parkeerplaats niet meer beschikbaar is|
+|Longitude|GPS-waarde 1|
+|Latitude| GPS-waarde 2|
+
+### Interessante bevinding
+* Locatie zou verbonden kunnen worden met LocationReferenceType en LocationReference
+* Geeft inzichtelijk de locatie aan van de parkeerplaatsen met google my maps
+
+## GEO Parkeer Garages
+Geeft de locaties van parkeergarages met areaManagerId en AreaId
+
+De volgende kolommen zijn beschikbaar:
+| Kolom | Beschikbare data |
+|----|-------|
+|AreaManagerID|De AreaManagerID van deze regeling|
+|AreaID|De AreaID van deze regeling|
+|Location|Longitude en Latitude gescheiden met komma (,)|
+|StartDateArea|datum wanneer garages van toepassing zijn|
+|EndDateArea|datum wanneer garages niet meer van toepassing zijn|
+|Usageld|Soort parkeerplaats|
+
+### Interessante bevinding
+* Geeft inzichtelijk de locatie van de parkeergarages met Google My Maps: Alleen moeten de longitude en latitude nog gescheiden worden
+* AreaManagerID en AreaID zijn te linken met andere datasets
+
+
+
+| Kolom | Beschikbare data |
+|----|-------|
+|LocationReferenceType||
+|||
+|||
+|||
+|||
+|||
+|||
+|||
+
+
+| Kolom | Beschikbare data |
+|----|-------|
+|LocationReferenceType||
+|||
+|||
+|||
+|||
+|||
+|||
+|||
 
 
 
