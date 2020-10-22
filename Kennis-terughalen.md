@@ -1,0 +1,5 @@
+## Intro
+Het is alweer een tijdje geleden dat ik volop met javascript bezig ben geweest. In project Tech ging de theorie erg snel en is dus niet alles even goed blijven hangen. Om mijn kennis weer even terug te halen, ben ik eerst terug gegaan naar mijn werk van project Tech. Hier ben door mijn CheatsSheet over Node en Git heen gespitst. Vervolgens heb ik deze ook overgenomen en in [deze wiki](https://github.com/marcoFijan/functional-programming/wiki/CheatsSheet-(Git,-npm,-D3)) geplaatst. 
+
+### Javascript 
+Ik kwam er al snel achter, toen ik een dataset wilde opschonen, dat mijn javascript kennis ook een beetje is weggevaagd. Ik ben daarom aan de slag gegaan met de freecodecamp en heb ik de Basic Data Structures oefeningen gemaakt. Helaas heb ik de antwoorden niet opgeslagen. Maar, voor elk theoriestukje waarvan ik dacht: 'Dat is handig!' of 'Dat vergeet ik vaak!' heb ik een stukje tekst opgeslagen in een nieuwe CheatsSheet genaamd: [CheatSheet Javascript](https://github.com/marcoFijan/functional-programming/wiki/Javascript-tips). Hier kan ik dus de eerste paar weken nog even terugkijken mocht ik iets niet helemaal meer weten. 
