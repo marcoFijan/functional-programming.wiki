@@ -66,7 +66,7 @@ De volgende kolommen zijn beschikbaar:
 * Locatie zou verbonden kunnen worden met LocationReferenceType en LocationReference
 * Geeft inzichtelijk de locatie aan van de parkeerplaatsen met google my maps
 
-## GEO Parkeer Garages
+## Open Data Parkeren: GEO Parkeer Garages
 Geeft de locaties van parkeergarages met areaManagerId en AreaId
 
 De volgende kolommen zijn beschikbaar:
@@ -82,33 +82,48 @@ De volgende kolommen zijn beschikbaar:
 ### Interessante bevinding
 * Geeft inzichtelijk de locatie van de parkeergarages met Google My Maps: Alleen moeten de longitude en latitude nog gescheiden worden
 * AreaManagerID en AreaID zijn te linken met andere datasets
+[![image.png](https://i.postimg.cc/XNx52NCc/image.png)](https://postimg.cc/3W4WNT9d)
 
-
-
-| Kolom | Beschikbare data |
-|----|-------|
-|LocationReferenceType||
-|||
-|||
-|||
-|||
-|||
-|||
-|||
-
+## Open Data Parkeren: PARKEERADRES
+Parkeerplekken per locatie die in tekst zijn genoteerd met onder andere: postcode, straatnaam en huisnummer
 
 | Kolom | Beschikbare data |
 |----|-------|
-|LocationReferenceType||
-|||
-|||
-|||
-|||
-|||
-|||
-|||
+|ParkingAddressReferenceType|Soort: Gebiedsbeheerder of in/uitgang|
+|ParkingAddressReference|Verwijzing naar de daadwerkelijke gebiedsbeheerder of in/uitgang|
+|ParkingAddressType|Administratief adres, Feitelijk adres of Postadres|
+|StreetName|Straatnaam van adres|
+|HouseNumber|Huisnummer van adres|
+|ZipCode|Postcode|
+|Place|Stad of dorp|
+|Province|Provincie|
+|Country|Land|
+|TelephoneNumber|Telefoonnummer van parkeerplaats|
 
+### Interessante bevindingen
+* Dataset te linken met GPS-COÖRDINATEN PARKEERLOCATIE
+* Aantallen parkeerplaatsen op te zoeken per plaats en/of gebied
+[![image.png](https://i.postimg.cc/9F36nVH0/image.png)](https://postimg.cc/Btg7jr6f)
 
+## Open Data Parkeren: GEBRUIKSDOEL
+Dataset met welk doel de gebruiker de betreffende parkeerplaats gebruikt
+
+| Kolom | Beschikbare data |
+|----|-------|
+|AreaManagerId|De AreaManagerID van dit gebied|
+|UsageId|Indicatiecode van gebruikersdoel|
+|UsageIdDesc|Beschrijving van gebruikersdoel|
+|StartDateUsageId|Startdatum wanneer gebruikersdoel gehanteerd wordt|
+|EndDateUsageId|Einddatum wanneer gebruiksdoel niet meer gehanteerd wordt|
+|SpecificationIndicator|Indicator die aangeeft of het gebruiksdoel al dan niet verbijzonderd mag worden|
+|SuperiorAreaManagerId|Geregistreerde gebruiksdoel van de gebiedsbeheerder|
+|SuperiorUsageId|Code van het gebruiksdoel dat bovenliggend is in de hiërarchie|
+
+### Interessante bevindingen
+* Veel mensen doen aan carpoolparkeren (staat er 2 keer in 1 keer met en 1 keer zonder spatie)
+* Met AreaManagerId kunnen er andere datasets gekoppeld worden om doeleinden en locaties te combineren
+[![image.png](https://i.postimg.cc/cHFQ8d7m/image.png)](https://postimg.cc/47hKDkS7)
+[![image.png](https://i.postimg.cc/NG70DdZ3/image.png)](https://postimg.cc/23ym87kG)
 
 
 
