@@ -57,35 +57,3 @@ Hieronder vindt u de commands van Node.js die ik handig vond, of veel heb moeten
 
 ## Tips / Debugging
 * Wanneer je meerdere errors krijgt met als laatste error: "**package.json must be actual JSON, not just JavaScript**", dan betekent dat er een fout zit in je json bestand. Zoals bijvoorbeeld het ontbreken van een komma na een script. 
-
-# Server / Express
-Here you link to the folder static. So when /static is called in html, express will use the folder static. You can name the folder whatever you want as long as you change the express.static(foldername).
-```javascript
-app.use("/static", express.static("static"));
-});
-```
-
-Vraag en controleer de url (route) om bijvoorbeeld 404 statuscode op te vangen.
-```javascript
-req.url === 
-```
-
-Een id kan worden gegenereerd en kan met params ook weer opgehaald worden
-```javascript
-app.get("/profile/:id", function(req, res){
-  res.send("Dit profiel heeft het id " + req.params.id);
-});
-```
-
-Creeër een server zonder Express
-```javascript
-var http = require("http");
-http.createServer(onrequest).listen(8000);
-function onrequest(req, res){
-  res.statusCode=200 
-  res.setHeader("Content-Type", "text/html")
-  res.end("Hello World!\n")
-}
-```
-
-**Middleware**= Stukjes code die gedraaid moeten worden voordat je iets aan de route gaat aanpassen. (zoals de express methods use en set)
