@@ -103,6 +103,7 @@ Parkeerplekken per locatie die in tekst zijn genoteerd met onder andere: postcod
 ### Interessante bevindingen
 * Dataset te linken met GPS-COÖRDINATEN PARKEERLOCATIE
 * Aantallen parkeerplaatsen op te zoeken per plaats en/of gebied
+* Rotterdam heeft meer geregistreerde parkeerplaatsen dan Amsterdam
 [![image.png](https://i.postimg.cc/9F36nVH0/image.png)](https://postimg.cc/Btg7jr6f)
 
 ## Open Data Parkeren: GEBRUIKSDOEL
