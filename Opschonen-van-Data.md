@@ -353,5 +353,84 @@ function rgbNumbersToHex(results, index){
 Uiteindelijk heeft hij nu de data compleet opgeschoond:
 [![image.png](https://i.postimg.cc/3RVV3wQV/image.png)](https://postimg.cc/bD03TpJ9)
 
-### Return return return
-Achteraf kwam ik erachter dat ik vaak in al die kleine functions de dataset aanpas. Eigenlijk wil ik dit maar op 1 plek doen en verder alleen een return meegeven. Dit is netter 
+### Checken van input
+Mensen maken fouten en aangezien ik gebruik maak van een input veld wilde ik nog wat meer gaan oefenen met javascript door te controleren of de input geldig is en of deze enigszins om te zetten is naar een leesbare string. Dit doe ik met .replace()
+
+Ik begon met een if-statement in de eventlistener en een nieuwe function die controleerde of de spelling goed is
+```javascript
+  let inputChecked = checkSpelling(columnName)
+  if (inputChecked != null){
+    let answersToQuery = getAnswerOfQuery(surveyAnswers, inputChecked)
+    console.log('the CLEANED results are:', answersToQuery)
+  }
+})
+
+////////////////////////////////////////////////////////////////////
+function checkSpelling(input){
+  if (input === 'oogKleur'){
+    console.log('Grammer positive')
+    return input
+  }
+  else{
+    input 
+      .replace(/oog/, 'oogKleur')
+      .replace(/ogen/, 'oogKleur')
+  }
+}
+```
+Dit werkte maar ik moet er rekening mee houden dat er later ook andere inputs gemaakt kunnen worden voor andere kolommen. Ik veranderde de else dus in een else if. Ik gebruikte hierbij includes. Hierdoor kon ik mijn replace rij kort houden. 
+
+```javascript
+function checkSpelling(input){
+  if (input === 'oogKleur'){
+    console.log('Grammer positive')
+    return input
+  }
+  else if (input.toLocaleLowerCase().includes('oog') || input.toLocaleLowerCase().includes('ogen') || input.toLocaleLowerCase().includes('eyes')){
+    console.log('Incorrect Grammer! Converting...')
+    return input.replace(input, 'oogKleur')
+  }
+  else{
+    console.log('I cannot read that! Please try again')
+    return null
+  }
+}
+```
+Maar nu werd de else if regel erg lang. Helemaal als ik een stuk of 10 woorden wilde checken. Ik ging dus verder puzzelen om op een andere manier includes te controleren. 
+
+Uiteindelijk kwam ik op het idee om een array te maken met keywoorden en die te doorlopen. Hiervoor maakte ik een aparte functie zodat ik deze voor verschillende inputs makkelijk kan ophalen. Dit scheelt code.
+Mijn if-statement zag er nu zo uit
+```javascript
+function checkSpelling(input){
+  let eyeKeywords = ['oog', 'ogen', 'eyes', 'eye']
+
+  if (input === 'oogKleur'){
+    console.log('Grammer positive')
+    return input
+  }
+  else if (grammerFixed(eyeKeywords, input)){
+    console.log('Incorrect Grammer! Converting...')
+    return input.replace(input, 'oogKleur')
+  }
+  else{
+    console.log('I cannot read that! Please try again')
+    return null
+  }
+}
+```
+
+De functie die de spelling probeert te verbeteren, grammerFixed(), ziet er zo uit:
+```javascript
+function grammerFixed(keywordArray, input){
+  keywordArray.forEach((item, i) => {
+    let hasKeyword
+    if (item === input){
+      console.log('YESSSSSS')
+      hasKeyword++
+    }
+  });
+  return (hasKeyword => 1)
+}
+```
+Wanneer er 1 of meerdere keywoorden gevonden worden (dus het werkt ook bij de input: 'oogeyes'), komt er een getal bij hasKeyword. In return geeft hij dan een boolean of er een keywoord gevonden is. Zo niet, dan komt in de function checkSpelling() false uit en wordt er null gereturnt. De getAnswerOfQuery() function in de eventlistener wordt dan niet uitgevoerd.
+
