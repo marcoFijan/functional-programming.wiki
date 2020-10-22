@@ -106,6 +106,21 @@ function checkHash(results){
 En dat werkte. Alle waarden hadden nu een hashtack.
 [![image.png](https://i.postimg.cc/P5GfPTmn/image.png)](https://postimg.cc/N54vnhJd)
 
+Aangezien ik nu wist dat dit werkte, hoefde ik niet meer specifiek te loggen wanneer het een hash had en wanneer niet. Ik verwijderde de else-statement en herschreef de for-loop zo:
+```javascript
+function checkHash(results){
+  if(results.length < 1 || undefined){
+    console.log('Array must be filled you dummy')
+    return
+  }
+  for(result in results){
+    if (!(results[result].charAt(0) === '#')){
+      results[result] = '#' + results[result]
+    }
+  }
+}
+```
+
 ### Aanpassen van de data: controleren
 Daarna ging verder met de geschreven woorden. Hier waren niet heel veel verschillende van. Ik koos daarom ervoor om deze maar te hardcoden. Maar voordat ik dat kon doen, moest ik controleren of het al een HEX-kleurcode was of niet. Hiervoor maakte ik een simpele function:
 ```javascript 
