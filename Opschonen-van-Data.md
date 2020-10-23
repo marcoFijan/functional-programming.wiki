@@ -434,3 +434,181 @@ function grammerFixed(keywordArray, input){
 ```
 Wanneer er 1 of meerdere keywoorden gevonden worden (dus het werkt ook bij de input: 'oogeyes'), komt er een getal bij hasKeyword. In return geeft hij dan een boolean om aan te geven of er een keywoord gevonden is. Zo niet, dan komt in de function checkSpelling() false uit en wordt er null gereturnt. De getAnswerOfQuery() function in de eventlistener wordt dan niet uitgevoerd.
 
+### Return, return, return
+Bij functional programming pas je niet rechtstreeks objecten en data aan die hogerop zitten. Nee je controleert of voert bekeringen uit, maakt een lokale aanpassing, en geeft die terug met een return naar de functie-aanroeper. Ik heb voornamelijk de data gelijk aangepast. Ik ben dit dus gaan aanpassen zodat de data maar in 1 hogerop function echt wordt aangpast
+
+Ik begon bij de hoogste function, de eventlistener die de eerstvolgende function uitvoert. Ik zette in de if-statement de getAnswerOfQuery in een variablen en vraag die variable op in console.log in plaats van de 'hoofdvariable' results
+```javascript
+userInputButton.addEventListener('click', function(e){                          //Run when user gives input
+  e.preventDefault();
+  let columnName = userInput.value;                                             //Save userInput in Variable columnName
+  console.log('userInput is:', columnName)
+  let inputChecked = checkSpelling(columnName)                                  //Check if userInput is usable
+  if (inputChecked != null){
+    let answersToQuery = getAnswerOfQuery(surveyAnswers, inputChecked)          //Run getAnswerOfQuery if userInput is valid
+    console.log('the CLEANED results are:', answersToQuery)
+  }
+})
+```
+Vervolgens ben ik getAnswerOfQuery gaan aanpassen zodat hij ook wat returnt. De variable ansterToQuery moet natuurlijk wel waarde krijgen.
+Ik zorgde ervoor dat de checkHash en checkHexCode functions worden opgeslagen in een variable. Op het einde returnt de getAnswerOfQuery function de opgeschoonde data: _dataCleaned_
+```javascript
+function getAnswerOfQuery(list, query){
+  let results = list.map(answer => answer[query])                               //Create new array of the specific column called results
+  console.log('results are:', results)
+  let hashResultsChecked = checkHash(results)                                   //Check if string begins with #
+  let dataCleaned = checkHexCode(hashResultsChecked)                            // Check if string is a HEX
+  return dataCleaned                                                            // Return the cleaned data
+}
+```
+
+Ik ben op deze manier steeds dieper gegaan. We kwamen nu uit op de checkHash function
+Hier heb ik een nieuwe variable aangemaakt waarin hij de verkregen array instopt. Deze variable past hij aan wanneer er geen # gevonden wordt. Op het einde na de for loop return ik de aangepaste nieuwe array zodat de oorspronkelijke array intact blijft. 
+```javascript
+function checkHash(results){                                                    // Check if arrayItems start with #
+  let resultsWithHash = results;
+  if(resultsWithHash.length < 1 || undefined){                                  // If array is empty, return error
+    console.log('Array must be filled you dummy')
+    return
+  }
+  for(result in resultsWithHash){
+    if (!(resultsWithHash[result].charAt(0) === '#')){
+      resultsWithHash[result] = '#' + resultsWithHash[result]                   // add # if needed
+    }
+  }
+  return resultsWithHash                                                        // return array with added #
+}
+```
+
+Daarna kwam ik in de complexere function. Namelijk de function die controleert of het een hex-kleurcode is en deze waar nodig aanpast door meerdere functions aan te roepen.
+Het aanpassen van deze function was nog relatief eenvoudig. Het enige wat ik hier hoefde te doen was een return toevoegen die de nieuw gemaakte array meegeeft
+```javascript
+function checkHexCode(results){
+  let checkedHexCode = results
+  for(result in checkedHexCode){                                                // Check for every item if value is a string, has a length of 7 and if it does have valid characters
+    if ((typeof checkedHexCode[result] === 'string' && checkedHexCode[result].length === 7) && (!(checkedHexCode[result].toLocaleUpperCase().includes('G' || 'H' || 'I' || 'J' || 'K' || 'L' || 'M' || 'N' || 'O' || 'P' || 'Q' || 'R' || 'S' || 'T' || 'U' || 'V' || 'W' || 'X' || 'Y' || 'X' || '!' || '?' || '@' || '$' || '%')))){
+      console.log('it must be HEX!')
+    }
+    else{
+      console.log('ERRRRRORRRR Not a HEX:', checkedHexCode[result])
+      toHexCode(checkedHexCode, result)                                         // Run toHexCode if value not valid
+    }
+  }
+  return checkedHexCode
+}
+```
+
+Daarna kwamen bij de hoofdfunction die de waarde controleert om aan te passen. Hier heb ik ervoor gekozen om een nieuwe variable te maken en deze te gebruiken om de nieuwe uitkomsten in op te slaan. In plaats van dat ik alleen de functions aanroep die de waarde gelijk aanpassen, roep ik nu de functions op waar nodig, en sla ik deze op op de juiste locatie van de array. Zo wordt de nieuwe array alleen daar aangepast en niet apart in elk kleine function. 
+```javascript
+function toHexCode(results, index){
+  // Check for whitespaces and replace
+  let convertedHexCode = results
+  if (convertedHexCode[index].indexOf(' ') >= 0){                               // If value has whitespace, run removeWhitespaces
+    convertedHexCode[index] = removeWhitespaces(convertedHexCode, index)
+  }
+  // Check for rgb color
+  else if (convertedHexCode[index].includes('rgb')){                            // If value is in rgb format, run rgbToHex
+    convertedHexCode[index] = rgbToHex(convertedHexCode, index)
+  }
+  // Check written color words
+  else if (convertedHexCode[index].toLocaleLowerCase() ==='#bruin'||'#lichtblauw'||'#groen'||'#blauw'){
+    convertedHexCode[index] = wordToHex(convertedHexCode, index)                // If value contains colorWords, run wordToHex
+  }
+  else{
+    console.log('I do not know what you did, but you broke me; CANNOT CONVERT TO HEX:', convertedHexCode[index]) // Give error if not able to read
+  }
+  return convertedHexCode                                                       // Returns fixedArray
+}
+```
+
+De aangeroepen functions moeten hierdoor ook aangepast worden. Deze paste eerst de waarde aan. Nu returnen ze alleen de aangepaste value. 
+Ik begon weer met de bovenste function, _removeWhitespaces_
+Doordat ik hier alleen maar de waarde hoefde mee te geven kon ik de function al een stuk korter schrijven
+```javascript
+function removeWhitespaces(results, index){
+    let removedEmptySpace = results[index].replace(/\s+/g, '') //BRON: https://css-tricks.com/snippets/javascript/strip-whitespace-from-string/
+    console.log('space found and removed:', removedEmptySpace)
+    return removedEmptySpace
+}
+```
+Eerst haalde ik de nieuw aangemaakte variable weg die ervoor zorgde dat ik de data kon opslaan op results[index]. Vervolgens haalde ik ook de andere variable weg en zette er gewoon return neer op de plek waar ik de variable aanmaakte. De console.log kan dan de variable ook niet meer printen dus die heb ik ook maar verwijderd.
+```javascript
+function removeWhitespaces(results, index){
+    return results[index].replace(/\s+/g, '') //BRON: https://css-tricks.com/snippets/javascript/strip-whitespace-from-string/
+}
+```
+
+Daarna ging ik aan de slag met de function die kleurwoorden omzet naar hex. Als eerste zette ik gewoon een nieuwe variable neer en die dan weer gereturnt wordt. 
+```javascript
+function wordToHex(results, index){
+  let convertedWord = results
+  if (convertedWord [index].toLocaleLowerCase() === '#bruin'){
+    convertedWord [index] = '#A52A2A'
+  }
+  else if (convertedWord [index].toLocaleLowerCase() === '#lichtblauw'){
+    convertedWord [index] = '#ADD8E6'
+  }
+  else if (convertedWord [index].toLocaleLowerCase() === '#groen'){
+    convertedWord [index] = '#008000'
+  }
+  else if (convertedWord [index].toLocaleLowerCase() === '#blauw'){
+    convertedWord [index] = '0000FF'
+  }
+  else {
+    console.log('Error: Kleurwoord niet gevonden')
+  }
+  return convertedWord 
+}
+```
+
+Maar toen ik de code van Nathan bekeek, die ook met kleuren opschonen bezig is, zag ik dat hij replace gebruikte inplaats van if/else-statements. Dit is korter en staat een stuk netter. Ik heb daarom mijn function hier ook aangepast naar replace en Nathan vermeld als bron
+```javascript
+function wordToHex(results, index){
+  let convertedWord = results[index].toLocaleLowerCase()                        // Convert value to lowercase and replace values where needed
+  .replace('bruin', 'A52A2A')
+  .replace('lichtblauw', 'ADD8E6')
+  .replace('groen', '008000')
+  .replace('blauw', '0000FF')
+  // (^ Idea to use replace instead of if/else-statements from Nathan Neelis)
+  return convertedWord
+}
+```
+
+Als laatste hebben we de groep functions die rgb omzetten naar hex. Ik begon met de centrale function die de andere functions uitvoert.
+Ik creëerde eerst weer nieuwe variablen die ik kon meegeven aan de andere functions om ze te 'chainen'. De laatste function returnde ik.
+```javascript
+function rgbToHex(results, index){                                              // Run multiple functions to convert rgb to hex
+  // remove the rgb text and other character so only the numbers remain
+  let rgbStylingRemoved = removeRBGStyling(results, index)
+  let rgbNumbersList = splitRGBNumbers(rgbStylingRemoved)
+  return rgbNumbersToHex(rgbNumbersList)
+}
+```
+
+De removeRGBStyling kon een stuk korter geschreven met return. Ik hoef geen variablen aan te maken en die weer gebruiken om de array te overschrijven. Ik hoefde alleen maar de styling te splitten en deze te returnen. Dit kon nu op 1 regel:
+```javascript
+function removeRBGStyling(results, index){
+  return results[index].split("(")[1].split(")")[0]                             // Split results at ( and ) and grab the index of just the numbers
+}
+```
+
+De splitRGBNumbers function werd ook een regel korter doordat ik de array niet veranderde. Helaas werkt _.split_ niet achter _.replace_ en heb ik nog wel de variable nodig en 2 regels
+```javascript
+function splitRGBNumbers(rgbValues){
+  let rgbValuesCleaned = rgbValues.replace('.', ',')                            //change . into ,
+  return rgbValuesCleaned.split(",")                                            // split the values into an array at ,
+}
+```
+
+En dan als allerlaatste function die aandacht nodig had, _rgbNumbersToHex()_. Deze was makkelijk aan te passen. Het enige wat ik hoefde te doen was de parameter te veranderen naar 1 parameter die de waarde gelijk meegaf (in plaats van array met index) en dan in plaats van console.log() en array aanpassing een return te schrijven.
+```javascript
+function rgbNumbersToHex(splittedRGBNumbers){
+    let hexArray = splittedRGBNumbers.map(function(rgbValue){                   //For each array element
+      rgbValue = parseInt(rgbValue).toString(16);                               //Convert to a base16 string
+      return (rgbValue.length==1) ? "0"+rgbValue : rgbValue;                    //Add zero if we get only one character BRON: https://stackoverflow.com/questions/13070054/convert-rgb-strings-to-hex-in-javascript/13070198
+  })
+  return ('#'+hexArray.join(''))                                                // Return the joined hexKey
+}
+```
+
+Dat was de laatste aanpassing tot nu toe. De functions zijn beter op een functional programming manier geschreven, en data wordt correct opgehaald en opgeschoond. 
