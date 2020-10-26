@@ -11,7 +11,7 @@ Vervolgens zou ik eventueel een filter kunnen toevoegen om parkeerlocaties te ku
 * [Openingstijden](https://opendata.rdw.nl/Parkeren/Open-Data-Parkeren-TIJDVAK/ixf8-gtwq/data)
 * [Maximaal aantal uur (gratis) parkeren]()
 * [Speciale parkeerplaatsen (handicap, elektrisch opladen)](https://opendata.rdw.nl/Parkeren/Open-Data-Parkeren-SPECIFICATIES-PARKEERGEBIED/b3us-f26s/data)
-* [Belangrijke eigenschappen](max gewicht, max hoogte)(https://opendata.rdw.nl/Parkeren/Open-Data-Parkeren-SPECIFICATIES-PARKEERGEBIED/b3us-f26s/data)
+* [Belangrijke eigenschappen(max gewicht, max hoogte)](https://opendata.rdw.nl/Parkeren/Open-Data-Parkeren-SPECIFICATIES-PARKEERGEBIED/b3us-f26s/data)
 * [Gebruiksdoel parkeerplaats](https://opendata.rdw.nl/Parkeren/Open-Data-Parkeren-GEBRUIKSDOEL/qidm-7mkf/data)
 
 Deze data kan ik combineren door de dataset van Geo Parkeergarages te pakken en hier AreaManagerId en AreaId to combineren. 
