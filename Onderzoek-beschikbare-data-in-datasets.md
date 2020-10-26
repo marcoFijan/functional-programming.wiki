@@ -63,7 +63,7 @@ De volgende kolommen zijn beschikbaar:
 * Locatie zou verbonden kunnen worden met LocationReferenceType en LocationReference
 * Geeft inzichtelijk de locatie aan van de parkeerplaatsen met google my maps
 
-## Open Data Parkeren: GEO Parkeer Garages
+## Open Data Parkeren: [GEO Parkeer Garages](https://opendata.rdw.nl/Parkeren/GEO-Parkeer-Garages/t5pc-eb34)
 Geeft de locaties van parkeergarages met areaManagerId en AreaId
 
 De volgende kolommen zijn beschikbaar:
