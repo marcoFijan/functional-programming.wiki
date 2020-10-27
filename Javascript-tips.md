@@ -85,3 +85,7 @@ function getArrayOfUsers(obj) {
 
 console.log(getArrayOfUsers(users));
 ```
+
+## forEach vs Map
+Wanneer je voor elke arraywaarde heen wilt loopen én een array weer wilt returnen, dan gebruik je map. 
+Als je elke arraywaarde langs wilt gaan en geen array wilt returnen. Maar een variable of niks, dan gebruik je forEach!
