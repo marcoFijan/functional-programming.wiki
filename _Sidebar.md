@@ -9,4 +9,5 @@
 ## Oriënteren en onderzoek
 * [Briefing](https://github.com/marcoFijan/functional-programming/wiki/Briefing)
 * [Onderzoek beschikbare data](https://github.com/marcoFijan/functional-programming/wiki/Onderzoek-beschikbare-data-in-datasets)
-* [Opschonen van data](https://github.com/marcoFijan/functional-programming/wiki/Opschonen-van-Data)
+* [Opschonen van Enquete-data](https://github.com/marcoFijan/functional-programming/wiki/Opschonen-van-Data)
+* [Invalshoeken en onderzoeksvragen](https://github.com/marcoFijan/functional-programming/wiki/Onderzoeksvragen-en-ide%C3%ABn)
