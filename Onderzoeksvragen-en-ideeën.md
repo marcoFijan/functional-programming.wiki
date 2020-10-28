@@ -14,7 +14,7 @@ Hoeveel en welke parkeerplaatsen in Nederland zijn toegankelijk voor mensen met 
 * Wat is de verhouding op algehele capaciteit en parkeerplaatsen voor mensen met een beperking per locatie?
 * Wat is de percentage van mensen met een lichamelijke beperking per stad?
 * Wat is de percentageverhouding van de verschillende leeftijdgroepen per stad?
-
+#### Algemene subvragen
 * Wat is de beschikbare data?
 * Hoe compleet is de data wanneer je de datasets gaat linken?
 * Welke chart moet er gebruikt worden?
@@ -85,7 +85,7 @@ Ik zit te denken om een kaart van nederland weer te geven onderbouwd met diagram
 
 Ik kan ook beginnen met een algemene pure datadiagram. Zoals staafdiagrammen en/of cirkeldiagrammen. Wanneer je vervolgens naar beneden scrollt of ergens klikt, splitst de data op en wordt de data steeds specifieker en uitgebreidt. 
 
-Voor meer ideeën en uitwerkingen kunt u kijken naar [mijn schetsen]()
+Voor meer ideeën en uitwerkingen kunt u kijken naar [mijn schetsen](https://github.com/marcoFijan/functional-programming/wiki/Schetsen-van-mogelijke-visualisaties)
 
 #### Hoofdvraag: Hoeveel en welke parkeerplaatsen in Nederland zijn toegankelijk voor mensen met een lichamelijke beperking?
 Mijn verwachting is dat bijna alle dan wel niet alle parkeergarages in het centrum wel toegankelijk zijn voor lichamelijk beperkte mensen. Ik denk dat alleen parkeergarages aan de randen van de stad en dorpen niet altijd toegankelijk zijn voor mensen met een lichamelijk beperking. Ik denk dat 5% van de bevolking per stad een lichamelijke beperking heeft en dat dit voornamelijk ouderen zijn. 
@@ -97,7 +97,6 @@ Tijdens het oriënteren waren er een paar interessante invalshoeken die ik event
 
 ### Invalshoek 1: Locatie
 Al snel leek het me leuk om iets met locatie te doen. Ik had dan in mijn hoofd om een locational chart te maken waar de gebruiker in kan zoemen om alle parkeerdata in Nederland op te zoeken. Zo kan de gebruiker, wanneer hij of zij zich ergens bevind, makkelijk parkeerlocaties vinden.
-[![image.png](https://i.postimg.cc/XNx52NCc/image.png)](https://postimg.cc/3W4WNT9d)
 
 Vervolgens zou ik eventueel een filter kunnen toevoegen om parkeerlocaties te kunnen sorteren op:
 * [Tarief](https://opendata.rdw.nl/Parkeren/Open-Data-Parkeren-TARIEFBEREKENING/nfzq-8g7y/data)
