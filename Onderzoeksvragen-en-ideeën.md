@@ -1,5 +1,5 @@
 ## Gekozen onderzoeksvraag:
-In Nederland zijn, volgens de cijfers van het CBS, gemiddeld 12% van de inwoners van een stad lichamelijk gehandicapten. Dit vind ik een aardig hoog percentage. Niet alle mensen met een lichamelijke beperking zullen zelf auto kunnen rijden. Maar deze mensen kunnen natuurlijk wel vervoerd of gebracht worden met de auto. Wanneer een parkeergarage in een centrum dan niet toegankelijk is voor lichamelijk gehandicapten, kan dat betekenen dat zij niet leuk even kunnen winkelen of shoppen. Zelfde geld voor simpelweg de boodschappen doen in een supermarkt. 
+In Nederland zijn er, volgens de cijfers van het CBS, gemiddeld 12% inwoners van een stad met een lichamelijke beperking. Dit vind ik een aardig hoog percentage. Niet alle mensen met een lichamelijke beperking zullen zelf auto kunnen rijden. Maar deze mensen kunnen natuurlijk wel vervoerd of gebracht worden met de auto. Wanneer een parkeergarage in een centrum dan niet toegankelijk is voor lichamelijk gehandicapten, kan dat betekenen dat zij niet even kunnen winkelen of shoppen. Zelfde geld voor simpelweg de boodschappen doen in een supermarkt. 
 Aangezien ik in de dataset van RWD best veel nullen zag staan (geen toegang voor lichamelijk gehandicapten), leek het mij interessant om te onderzoeken waar nu precies die parkeerplaatsen staan. 
 
 ### Hoofdvraag:
@@ -13,6 +13,7 @@ Hoeveel en welke parkeerplaatsen in Nederland zijn toegankelijk voor mensen met 
 * Welke steden bieden het minst voor mensen met een beperking?
 * Wat is de verhouding op algehele capaciteit en parkeerplaatsen voor mensen met een beperking per locatie?
 * Wat is de percentage van mensen met een lichamelijke beperking per stad?
+* Wat is de percentageverhouding van de verschillende leeftijdgroepen per stad?
 
 * Wat is de beschikbare data?
 * Hoe compleet is de data wanneer je de datasets gaat linken?
@@ -23,23 +24,71 @@ Hoeveel en welke parkeerplaatsen in Nederland zijn toegankelijk voor mensen met 
 ### Benodigdheden
 Wat ik nodig heb om dit te onderzoeken zijn de volgende dingen:
 
-#### [Dataset: Specificaties parkeergebied](https://opendata.rdw.nl/Parkeren/Open-Data-Parkeren-SPECIFICATIES-PARKEERGEBIED/b3us-f26s/data)
+#### [Dataset: Specificaties parkeergebied](https://opendata.rdw.nl/Parkeren/Open-Data-Parkeren-SPECIFICATIES-PARKEERGEBIED/b3us-f26s/data) 
+_Kolommen: **AreaId**, **AreaManagerId**, **Capaciteit** en **DisabledAccess**_
 * Capaciteit per parkeerplaats
 * Wel of niet toegankelijk voor lichamelijk gehandicapten
 
 
-#### [Dataset: Parkeeradres](https://opendata.rdw.nl/Parkeren/Open-Data-Parkeren-PARKEERADRES/ygq4-hh5q/data) of [Dataset: Geo Parkeer Garages](https://opendata.rdw.nl/Parkeren/GEO-Parkeer-Garages/t5pc-eb34/data)
+#### [Dataset: Geo Parkeer Garages](https://opendata.rdw.nl/Parkeren/GEO-Parkeer-Garages/t5pc-eb34/data) 
+_Kolommen: **AreaManagerId**, **AreaId, **Location** en **AreaIdDesc**_
 * Stad en/of dorp van parkeerplaats
-> NOTE: Geo Parkeer Garages heeft zowel areaID als AreaManagerId in tegenstelling tot Parkeeradres wat het koppelen van de datasets makkelijker zou moeten maken, maar hier dient wel de areaIdDesc opgeschoont te worden voor het verkrijgen van de plaatsnamen
+* Coördinaten van parkeer garages
+> NOTE: Geo Parkeer Garages heeft zowel areaID als AreaManagerId in tegenstelling tot Parkeeradres en GPS Locatie Parkeerplaats wat het koppelen van de datasets makkelijker zou moeten maken, maar hier dient wel de areaIdDesc opgeschoont te worden voor het verkrijgen van de plaatsnamen
 
-#### [Dataset: Gezondheidsmonitor 2016](https://opendata.cbs.nl/statline/#/CBS/nl/dataset/83674NED/table?ts=1603802188621)
+#### [Dataset: Gezondheidsmonitor 2016](https://opendata.cbs.nl/statline/#/CBS/nl/dataset/83674NED/table?ts=1603802188621) 
+_Kolommen: **Filter: Leeftijd=Totaal**, **Stad**, **Functiebeperking**_
 * Percentage mensen met lichamelijke beperking per stad
 > NOTE: Deze dataset bevat een stuk minder verschillende steden dan de datasets over de parkeergarages
 
-#### [Dataset: Parkeeradres](https://opendata.rdw.nl/Parkeren/Open-Data-Parkeren-PARKEERADRES/ygq4-hh5q/data)
+#### [Dataset: NOT YET FOUND]()
+* Leeftijd percentages per stad
+
+#### [Dataset: Parkeeradres](https://opendata.rdw.nl/Parkeren/Open-Data-Parkeren-PARKEERADRES/ygq4-hh5q/data) 
+_Kolommen: **ParkingAdressReference**, **StreetName**, **HouseNumber**, **ZipCode**, **Place**_
 * OPTIONEEL: Adresgegevens zoals postcode en huisnummer om parkeerplaatsen in grote steden op te splitsen per gebied
 
+#### [Dataset: Gebruiksdoel](https://opendata.rdw.nl/Parkeren/Open-Data-Parkeren-GEBRUIKSDOEL/qidm-7mkf/data) 
+_Kolommen **AreaManagerId** en **Usageld** / **UsageldDesc**_
+* OPTIONEEL: Aangeven bij welke parkeergarages er een gehandicapten parkeerkaart nodig is. 
+
+### Assumpties 
+Voor sommige vragen kun je al snel bedenken wat hiervoor de antwoorden kunnen zijn. Hier beschrijf ik wat mijn assumpties zijn per vraag
 Hieronder vindt u mijn denkproces met invalshoeken en mogelijke hoofdvragen:
+
+#### Waar zitten de niet en wel geschikte parkeerplaatsen voor mensen met een lichtamelijk beperking?
+Mijn verwachting is dat bijna alle dan wel niet alle parkeergarages in het centrum toegankelijk zijn voor lichamelijk beperkte mensen. Ik denk dat alleen parkeergarages aan de randen van de stad en dorpen niet altijd toegankelijk zijn voor mensen met een lichamelijk beperking.
+
+#### Welke stad biedt het meest voor mensen met een lichamelijke beperking?
+Ik verwacht dat Rotterdam of Eindhoven het meeste bieden voor mensen met een lichamelijke beperking. Dit denk ik omdat Rotterdam en Eindhoven de modernste voorzieningen heeft. 
+
+#### Zijn er opvallende gebieden in steden die niet toegankelijk zijn voor mensen met een lichamelijke beperking?
+Ik hoop dat er in de binnenstad alle parkeergarages toegankelijk zijn voor minder valide mensen. Maar ik denk dat er, vooral in de grote Randstad steden, nog wel een paar parkeergarages zijn bij een winkelcentrum die niet toegankelijk is voor de lichamelijk beperkte. 
+
+#### Welke steden bieden het minst voor mensen met een beperking?
+Ik heb hier eigenlijk geen idee over. Ik gok de wat oudere steden. Dus steden als Groningen, Nijmegen en Amsterdam.
+
+#### Wat is de verhouding op algehele capaciteit en parkeerplaatsen voor mensen met een beperking per locatie?
+Ik denk zelf in het binnencentrum 100% toegankelijk is voor lichamelijk beperkte en 80% buiten het centrum.
+
+#### Wat is de percentage van mensen met een lichamelijke beperking per stad?
+Ik denk dat gemiddeld 5% van de bevolking per stad een lichamelijke beperking heeft. De meeste hiervan zijn ouderen. Deze wonen vaak wat meer in de buitenstad
+
+#### Wat is de percentageverhouding van de verschillende leeftijdgroepen per stad?
+Dit gaat verschillen per stad. Over het algemeen zullen de leeftijden verspreidt liggen. Maar dit zal met sprongen van 5% kunnen verschillen per stad. Over de precieze verhouding heb ik nog geen idee
+
+#### Hoe compleet is de data wanneer je de datasets gaat linken?
+Alleen de dataset parkeergarages zijn te linken met de meeste andere datasets. Datasets met alle parkeerplaatsen zijn helaas niet of moeilijk te koppelen met andere datasets. Veel parkeerplaatsen zullen daardoor niet zichtbaar zijn maar alleen echte parkeergarages. Dit is opzich niet een heel erg groot probleem want ik ga er wel van uit dat 'platte' parkeerplaatsen zonder verdiepingen automatisch wel beschikbaar zijn voor lichamelijk gehandicapten. 
+
+#### Welke chart moet er gebruikt worden?
+Ik zit te denken om een kaart van nederland weer te geven onderbouwd met diagrammen en locaties. Wanneer je op de locaties klikt krijg je een overzicht met onder andere een van percentage oudere mensen, percentage lichamelijk beperkt en percentage gehandicapt toegankelijke parkeerplaats. 
+
+Ik kan ook beginnen met een algemene pure datadiagram. Zoals staafdiagrammen en/of cirkeldiagrammen. Wanneer je vervolgens naar beneden scrollt of ergens klikt, splitst de data op en wordt de data steeds specifieker en uitgebreidt. 
+
+Voor meer ideeën en uitwerkingen kunt u kijken naar [mijn schetsen]()
+
+#### Hoofdvraag: Hoeveel en welke parkeerplaatsen in Nederland zijn toegankelijk voor mensen met een lichamelijke beperking?
+Mijn verwachting is dat bijna alle dan wel niet alle parkeergarages in het centrum wel toegankelijk zijn voor lichamelijk beperkte mensen. Ik denk dat alleen parkeergarages aan de randen van de stad en dorpen niet altijd toegankelijk zijn voor mensen met een lichamelijk beperking. Ik denk dat 5% van de bevolking per stad een lichamelijke beperking heeft en dat dit voornamelijk ouderen zijn. 
 
 ***
 
