@@ -3,7 +3,7 @@ In Nederland zijn er, volgens de cijfers van het CBS, gemiddeld 12% inwoners van
 Aangezien ik in de dataset van RWD best veel nullen zag staan (geen toegang voor lichamelijk gehandicapten), leek het mij interessant om te onderzoeken waar nu precies die parkeerplaatsen staan. 
 
 ### Hoofdvraag:
-Hoeveel en welke parkeerplaatsen in Nederland zijn toegankelijk voor mensen met een lichamelijke beperking?
+In welke stad in Nederland kunnen mensen met een lichamelijke beperking het beste wonen om zo min mogelijk invalideproblemen te ervaren na het parkeren van hun voertuig?
 
 ### Onderbouwende deelvragen:
 * Waar zitten de niet en wel geschikte parkeerplaatsen voor mensen met een lichtamelijk beperking?
