@@ -56,6 +56,6 @@ function forEachArrayItem(arr){
 ```
 
 ## Gebruikte bronnen
-[Guru99](https://www.guru99.com/functional-programming-tutorial.html#1)
-[Wikipedia](https://en.wikipedia.org/wiki/Functional_programming)
-[Fun Fun Functions](https://www.youtube.com/watch?v=BMUiFMZr7vk)
+* [Guru99](https://www.guru99.com/functional-programming-tutorial.html#1)
+* [Wikipedia](https://en.wikipedia.org/wiki/Functional_programming)
+* [Fun Fun Functions](https://www.youtube.com/watch?v=BMUiFMZr7vk)
