@@ -8,6 +8,7 @@
 
 ## Nieuwe kennis opdoen
 * [Functional Programming](https://github.com/marcoFijan/functional-programming/wiki/Functional-Programming)
+* [D3]()
 
 ## Oriënteren en onderzoek
 * [Briefing](https://github.com/marcoFijan/functional-programming/wiki/Briefing)
