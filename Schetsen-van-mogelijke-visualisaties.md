@@ -19,3 +19,8 @@ Hier wil ik interessante bevindingen kort en krachtig neerzetten en met scrollev
 ## Schets #5: Algemene visualisatie in het scherm
 [![Artboard-1-copy-4-100.jpg](https://i.postimg.cc/CLkSHM1D/Artboard-1-copy-4-100.jpg)](https://postimg.cc/Vdfxz8XL)
 Deze visualisatie is gebaseerd op de vorige alleen nu is de focus meer gelegd op het visualiseren. Ik wil mooie unieke niet-diagrammen gebruiken om de data te visualiseren. Deze visualisaties komen fullscreen in het beeld. 
+
+## Schets #6: Parkeerplaats visualisatie met percentages
+[![Artboard-1-copy-5-100.jpg](https://i.postimg.cc/PrXQF6j2/Artboard-1-copy-5-100.jpg)](https://postimg.cc/xqZmX3qz)
+In deze visualisatie leg ik de focus op de parkeerplaats die met kleur de percentage aangeeft over hoeveel parkeerplekken beschikbaar zijn. In de sidebar kan de gebruiker een stad kiezen met een dropdown menu. Daaronder worden korte interessante bevindingen getoond. 
+Wanneer de gebruiker naar beneden scrollt kan de gebruiker dieper in de data duiken.
