@@ -7,6 +7,10 @@ Met functional programming zorg je ervoor dat zoveel mogelijk, het liefst alle, 
 ### Variablen delen is out of the question
 Bij functional programming zorg je ervoor dat alle variablen binnen zijn eigen scope worden gebruikt, gewijzigd en aangemaakt. Als je data nodig hebt van een andere scope, zoals de global scope, geef je deze mee met een parameter. Op deze manier kun je die data binnenhalen en bewerken. Ook blijft de oorspronkelijke data in tact en worden deze niet overridden. 
 
+## Functional patterns
+Er zijn meerdere functional patterns binnen functional programming. Hier leg ik kort de verschillende patterns uit:
+
+_komt nog..._
 
 ## Gebruikte bronnen
 [Guru99](https://www.guru99.com/functional-programming-tutorial.html#1)
