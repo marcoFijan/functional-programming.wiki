@@ -14,5 +14,5 @@
 * [Briefing](https://github.com/marcoFijan/functional-programming/wiki/Briefing)
 * [Onderzoek beschikbare data](https://github.com/marcoFijan/functional-programming/wiki/Onderzoek-beschikbare-data-in-datasets)
 * [Opschonen van data #1](https://github.com/marcoFijan/functional-programming/wiki/Opschonen-van-Data)
-* [Invalshoeken & ideeën](https://github.com/marcoFijan/functional-programming/wiki/Onderzoeksvragen-en-idee%C3%ABn)
+* [Hoofdvraag en deelvragen](https://github.com/marcoFijan/functional-programming/wiki/Onderzoeksvragen-en-idee%C3%ABn)
 * [Schetsen voor hoofdvraag](https://github.com/marcoFijan/functional-programming/wiki/Schetsen-van-mogelijke-visualisaties)
