@@ -6,6 +6,9 @@
 * [Cheatssheet Git & NPM](https://github.com/marcoFijan/functional-programming/wiki/CheatsSheet-(Git,-npm,-D3))
 * [Cheatssheet Javascript](https://github.com/marcoFijan/functional-programming/wiki/Javascript-tips)
 
+## Nieuwe kennis opdoen
+* [Functional Programming]()
+
 ## Oriënteren en onderzoek
 * [Briefing](https://github.com/marcoFijan/functional-programming/wiki/Briefing)
 * [Onderzoek beschikbare data](https://github.com/marcoFijan/functional-programming/wiki/Onderzoek-beschikbare-data-in-datasets)
