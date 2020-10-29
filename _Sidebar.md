@@ -7,7 +7,7 @@
 * [Cheatssheet Javascript](https://github.com/marcoFijan/functional-programming/wiki/Javascript-tips)
 
 ## Nieuwe kennis opdoen
-* [Functional Programming]()
+* [Functional Programming](https://github.com/marcoFijan/functional-programming/wiki/Functional-Programming)
 
 ## Oriënteren en onderzoek
 * [Briefing](https://github.com/marcoFijan/functional-programming/wiki/Briefing)
