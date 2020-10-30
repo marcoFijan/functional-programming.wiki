@@ -122,7 +122,7 @@ function checkHash(results){
 ```
 
 ### Aanpassen van de data: controleren
-Daarna ging verder met de geschreven woorden. Hier waren niet heel veel verschillende van. Ik koos daarom ervoor om deze maar te hardcoden. Maar voordat ik dat kon doen, moest ik controleren of het al een HEX-kleurcode was of niet. Hiervoor maakte ik een simpele function:
+Daarna ging ik verder met de geschreven woorden. Hier waren niet heel veel verschillende van. Ik koos daarom ervoor om deze maar te hardcoden. Maar voordat ik dat kon doen, moest ik controleren of het al een HEX-kleurcode was of niet. Hiervoor maakte ik een simpele function:
 ```javascript 
 function checkColorCode(results){
   for(result in results){
@@ -138,7 +138,7 @@ function checkColorCode(results){
   }
 }
 ```
-Deze werkte, maar ik vond dit, door de 2 if-statements wat slordig en paste deze aan in dit:
+Deze werkte, maar ik vond dit, door de 2 if-statements wat slordig en paste deze aan:
 ```javascript
 function checkHexCode(results){
   for(result in results){
@@ -187,7 +187,6 @@ function checkHexCode(results){
 }
 ```
 
-
 ### Aanpassen van de data: Geschreven Woorden
 Vervolgens ben ik verder gegaan met het controleren of het geschreven woorden zijn. Deze heb ik dus maar 'gehardcode'. 
 ```javascript
@@ -209,7 +208,7 @@ function toHexCode(results, index){
   }
 }
 ```
-Dit werkte prima zo en ben toen gelijk door gegaan naar het controleren op spaties in de data. Ik ben daarna bezig geweest met het netter ketenen van functions
+Dit werkte prima zo en ben toen gelijk door gegaan naar het controleren op spaties in de data. Ik ben vervolgens bezig geweest met het netter ketenen van functions
 
 ### Aanpassen van data: Spaties
 In dezelfde function ben ik gelijk bezig geweest om eventuele spaties weg te werken
@@ -435,7 +434,7 @@ function grammerFixed(keywordArray, input){
 Wanneer er 1 of meerdere keywoorden gevonden worden (dus het werkt ook bij de input: 'oogeyes'), komt er een getal bij hasKeyword. In return geeft hij dan een boolean om aan te geven of er een keywoord gevonden is. Zo niet, dan komt in de function checkSpelling() false uit en wordt er null gereturnt. De getAnswerOfQuery() function in de eventlistener wordt dan niet uitgevoerd.
 
 ### Return, return, return
-Bij functional programming pas je niet rechtstreeks objecten en data aan die hogerop zitten. Nee je controleert of voert bekeringen uit, maakt een lokale aanpassing, en geeft die terug met een return naar de functie-aanroeper. Ik heb voornamelijk de data gelijk aangepast. Ik ben dit dus gaan aanpassen zodat de data maar in 1 hogerop function echt wordt aangpast
+Bij functional programming pas je niet rechtstreeks objecten en data aan die hogerop in de scope zitten. Nee je controleert of voert bekeringen uit, maakt een lokale aanpassing, en geeft die terug met een return naar de functie-aanroeper. Ik heb voornamelijk de data gelijk aangepast. Ik ben dit dus gaan aanpassen zodat de data maar in 1 hogerop function echt wordt aangpast
 
 Ik begon bij de hoogste function, de eventlistener die de eerstvolgende function uitvoert. Ik zette in de if-statement de getAnswerOfQuery in een variablen en vraag die variable op in console.log in plaats van de 'hoofdvariable' results
 ```javascript
@@ -498,7 +497,7 @@ function checkHexCode(results){
 }
 ```
 
-Daarna kwamen bij de hoofdfunction die de waarde controleert om aan te passen. Hier heb ik ervoor gekozen om een nieuwe variable te maken en deze te gebruiken om de nieuwe uitkomsten in op te slaan. In plaats van dat ik alleen de functions aanroep die de waarde gelijk aanpassen, roep ik nu de functions op waar nodig, en sla ik deze op op de juiste locatie van de array. Zo wordt de nieuwe array alleen daar aangepast en niet apart in elk kleine function. 
+Vervolgens kwam ik bij de hoofdfunction die de waarde controleert en deze, waar nodig, aanpast. Hier heb ik ervoor gekozen om een nieuwe variable te maken en deze te gebruiken om de nieuwe uitkomsten in op te slaan. In plaats van dat ik alleen de functions aanroep die de waarde gelijk aanpassen, roep ik nu de functions op waar nodig, en sla ik deze op op de juiste locatie van de array. Zo wordt de nieuwe array alleen daar aangepast en niet apart in elk kleine function. 
 ```javascript
 function toHexCode(results, index){
   // Check for whitespaces and replace
@@ -561,7 +560,7 @@ function wordToHex(results, index){
 }
 ```
 
-Maar toen ik de code van Nathan bekeek, die ook met kleuren opschonen bezig is, zag ik dat hij replace gebruikte inplaats van if/else-statements. Dit is korter en staat een stuk netter. Ik heb daarom mijn function hier ook aangepast naar replace en Nathan vermeld als bron
+Maar toen ik de code van Nathan bekeek, die ook met kleuren opschonen bezig was, zag ik dat hij replace gebruikte inplaats van if/else-statements. Dit is korter en staat een stuk netter. Ik heb daarom mijn function hier ook aangepast naar replace en Nathan vermeld als bron
 ```javascript
 function wordToHex(results, index){
   let convertedWord = results[index].toLocaleLowerCase()                        // Convert value to lowercase and replace values where needed
