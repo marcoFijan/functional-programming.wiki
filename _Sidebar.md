@@ -16,3 +16,7 @@
 * [Opschonen van data #1](https://github.com/marcoFijan/functional-programming/wiki/Opschonen-van-Data)
 * [Hoofdvraag en deelvragen](https://github.com/marcoFijan/functional-programming/wiki/Onderzoeksvragen-en-idee%C3%ABn)
 * [Schetsen voor hoofdvraag](https://github.com/marcoFijan/functional-programming/wiki/Schetsen-van-mogelijke-visualisaties)
+
+## Coding
+* [Enquete data opschonen](https://github.com/marcoFijan/functional-programming/tree/master/EnqueteData)
+* [RDWData manipuleren](https://github.com/marcoFijan/functional-programming/tree/master/RDWData)
